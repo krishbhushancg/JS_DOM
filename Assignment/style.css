@@ -1,0 +1,11 @@
+#box{
+    background-color: yellow;
+    padding: 30px;
+}
+
+
+#boxer{
+    background-color: blue;
+    height: 150px;
+    width: 150px;
+}
