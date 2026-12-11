@@ -167,7 +167,7 @@ btn1.addEventListener("click", function () {
 //q9
 let quotes = [
     {text: "Believe in yourself.",author: "kamlesh"},
-    {text: "Never give up.",author: "Winston Churchill"},
+    {text: "give up.",author: "Winston Churchill"},
     {text: "Dream big and work hard.",author: "raman"},
     {text: "Practice makes perfect.",author: "helen keller"}
 ];
@@ -181,9 +181,10 @@ btn.addEventListener("click", function () {
     let x = Math.floor(Math.random() * quotes.length);
 
     q.innerHTML = quotes[x].text;
-    a1.innerHTML = quotes[x].author;
+    a1.innerHTML = "~"+quotes[x].author;
 
 });
+
 
 
 //q10
