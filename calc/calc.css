@@ -24,8 +24,8 @@
 
         .display {
             color: white;
-            height: 150px;
-            font-size: clamp(48px, 15vw, 100px);
+            height: 200px;
+            font-size: clamp(24px, 14vw, 100px);
             text-align: right;
             padding: 10px 0 20px;
             overflow: hidden;

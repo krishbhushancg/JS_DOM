@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalStorage Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            color: #222;
+            padding: 20px;
+            transition: 0.3s;
+        }
+
+        .box {
+            background-color: white;
+            color: #222;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        h1,
+        h2,
+        h3,
+        p,
+        li,
+        label {
+            color: inherit;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+            cursor: pointer;
+            background-color: #2457d6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        input,
+        textarea,
+        select {
+            padding: 8px;
+            margin: 5px;
+            color: #222;
+            background-color: white;
+            border: 1px solid #aaa;
+        }
+
+        .learned {
+            color: green;
+        }
+
+        .not-learned {
+            color: gray;
+        }
+
+        .small-font {
+            font-size: 13px;
+        }
+
+        .medium-font {
+            font-size: 16px;
+        }
+
+        .large-font {
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Assignment 3</h1>
+
+    <div class="box">
+        <h2>1. Favorite Color</h2>
+        <button id="saveColor">Save Color</button>
+        <button id="showColor">Show Color</button>
+        <p id="colorOutput"></p>
+    </div>
+
+    <div class="box">
+        <h2>2-3. User Age</h2>
+        <input type="number" id="ageInput" placeholder="Enter age">
+        <button id="saveAge">Save Age</button>
+        <h2 id="ageOutput"></h2>
+    </div>
+
+    <div class="box">
+        <h2>4. Save City</h2>
+        <input id="cityInput" placeholder="Enter city">
+        <button id="saveCity">Save City</button>
+        <button id="getCity">Get City</button>
+        <p id="cityOutput"></p>
+    </div>
+
+    <div class="box">
+        <h2>5. Profile Details</h2>
+        <button id="saveProfile">Save Profile</button>
+        <button id="showProfile">Show Profile</button>
+        <p id="profileOutput"></p>
+    </div>
+
+    <div class="box">
+        <h2>6. Number of Siblings</h2>
+        <input type="number" id="siblingsInput">
+        <button id="saveSiblings">Save</button>
+        <p id="siblingsOutput"></p>
+    </div>
+
+    <div class="box">
+        <h2>7–8. Notifications</h2>
+        <button id="notificationToggle">Toggle Notifications</button>
+        <p id="notificationOutput"></p>
+    </div>
+
+    <div class="box">
+        <h2>9. Score Counter</h2>
+        <button id="addScore">Add 10 Points</button>
+        <p id="scoreOutput"></p>
+    </div>
+
+    <div class="box">
+        <h2>10. Floating Number</h2>
+        <button id="saveFloat">Save 4.75</button>
+        <p id="floatOutput"></p>
+    </div>
+
+    <div class="box">
+        <h2>11. Dummy Data</h2>
+        <button id="saveDummy">Save Data</button>
+        <button id="removeDummy">Remove Hobby</button>
+        <p id="dummyOutput"></p>
+    </div>
+
+    <div class="box">
+        <h2>12. Reset Settings</h2>
+        <button id="resetStorage">Reset All</button>
+        <p id="resetOutput"></p>
+    </div>
+
+    <div class="box">
+        <h2>13. Delete Individual Keys</h2>
+        <button class="removeKey" data-remove-key="itemOne">Delete One</button>
+        <button class="removeKey" data-remove-key="itemTwo">Delete Two</button>
+        <button class="removeKey" data-remove-key="itemThree">Delete Three</button>
+        <button class="removeKey" data-remove-key="itemFour">Delete Four</button>
+        <p id="keysOutput"></p>
+    </div>
+
+    <div class="box">
+        <h2>14–16. Movies App</h2>
+        <button id="saveMovies">Save 5 Movies</button>
+        <input id="movieInput" placeholder="Enter movie">
+        <button id="addMovie">Add Movie</button>
+        <ul id="movieList"></ul>
+    </div>
+
+    <div class="box">
+        <h2>17–18. Skills</h2>
+        <ul id="skillsList"></ul>
+    </div>
+
+    <div class="box">
+        <h2>19–20. Theme Selector</h2>
+        <select id="themeSelect">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="blue">Blue</option>
+        </select>
+    </div>
+
+    <div class="box">
+        <h2>21. Font Size</h2>
+        <select id="fontSizeSelect">
+            <option value="small">Small</option>
+            <option value="medium">Medium</option>
+            <option value="large">Large</option>
+        </select>
+    </div>
+
+    <div class="box">
+        <h2>22–24. Feedback Draft</h2>
+        <input id="feedbackName" placeholder="Your name">
+        <textarea id="feedbackText" placeholder="Your feedback"></textarea>
+        <button id="discardDraft">Discard Draft</button>
+        <p id="draftOutput"></p>
+    </div>
+
+    <div class="box">
+        <h2>25. Newsletter</h2>
+        <input id="newsletterEmail" type="email" placeholder="Email">
+        <label>
+            <input id="saveEmail" type="checkbox">
+            Save my email
+        </label>
+        <p id="newsletterOutput"></p>
+    </div>
+
+    <div class="box">
+        <h2>26. Notes App</h2>
+        <input id="noteInput" placeholder="Write a note">
+        <button id="addNote">Add Note</button>
+        <ul id="notesList"></ul>
+    </div>
+
+    <div class="box">
+        <h2>27. Recently Viewed Products</h2>
+        <button class="product" data-product="Laptop">Laptop</button>
+        <button class="product" data-product="Mouse">Mouse</button>
+        <button class="product" data-product="Keyboard">Keyboard</button>
+        <button class="product" data-product="Headphones">Headphones</button>
+        <p id="recentOutput"></p>
+    </div>
+
+    <div class="box">
+        <h2>28. Mood Tracker</h2>
+        <select id="moodSelect">
+            <option>Happy</option>
+            <option>Neutral</option>
+            <option>Sad</option>
+        </select>
+        <button id="saveMood">Save Mood</button>
+        <p id="moodOutput"></p>
+    </div>
+
+    <div class="box">
+        <h2>29. Expense Tracker</h2>
+        <input id="expenseName" placeholder="Expense name">
+        <input id="expenseAmount" type="number" placeholder="Amount">
+        <button id="addExpense">Add Expense</button>
+        <ul id="expenseList"></ul>
+        <h3 id="expenseTotal"></h3>
+    </div>
+
+    <div class="box">
+        <h2>30. Favorite Quotes</h2>
+        <div id="quotesList"></div>
+        <h3>My Favorites</h3>
+        <ul id="favoriteQuotes"></ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

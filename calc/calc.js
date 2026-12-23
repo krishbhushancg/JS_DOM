@@ -10,46 +10,73 @@ buttons.forEach(function(btn) {
 
     btn.addEventListener("click", function() {
 
-        let value = btn.innerHTML;
+        let value = btn.textContent;
 
+        // Numbers
         if (value >= "0" && value <= "9") {
-            display.innerHTML += value;
+            display.textContent += value;
         }
 
+        // Clear
         else if (value == "C") {
-            display.innerHTML = "";
+            display.textContent = "";
             first = "";
             second = "";
             operator = "";
         }
 
+        // Operators
         else if (value == "+" || value == "-" || value == "x" || value == "÷") {
-            first = display.innerHTML;
+
+            if (display.textContent == "") {
+                return;
+            }
+
+            first = display.textContent;
             operator = value;
-            display.innerHTML = "";
+
+            // Display operation
+            display.textContent += " " + operator + " ";
         }
 
+        // Equal
         else if (value == "=") {
-            second = display.innerHTML;
 
-            let a = Number(first);
-            let b = Number(second);
+            let parts = display.textContent.split(" " + operator + " ");
+
+            if (parts.length != 2) {
+                return;
+            }
+
+            first = Number(parts[0]);
+            second = Number(parts[1]);
+
             let result;
 
             if (operator == "+") {
-                result = a + b;
+                result = first + second;
             }
             else if (operator == "-") {
-                result = a - b;
+                result = first - second;
             }
             else if (operator == "x") {
-                result = a * b;
+                result = first * second;
             }
             else if (operator == "÷") {
-                result = a / b;
+
+                if (second == 0) {
+                    display.textContent = "Cannot divide by zero";
+                    return;
+                }
+
+                result = first / second;
             }
 
-            display.innerHTML = result;
+            display.textContent = result;
+
+            first = "";
+            second = "";
+            operator = "";
         }
 
     });
